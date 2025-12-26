@@ -1,6 +1,7 @@
 const express = require('express')
 const { Sftp } = require('./session-sftp')
 const { Ftp } = require('./session-ftp')
+const Scp = require('./session-scp')
 const {
   sftp,
   transfer,
@@ -150,7 +151,7 @@ if (type === 'rdp') {
 
       if (action === 'sftp-new') {
         const { id, terminalId, type } = msg
-        const Cls = type === 'ftp' ? Ftp : Sftp
+        const Cls = type === 'ftp' ? Ftp : type === 'scp' ? Scp : Sftp
         sftp(id, new Cls({
           uid: id,
           terminalId,

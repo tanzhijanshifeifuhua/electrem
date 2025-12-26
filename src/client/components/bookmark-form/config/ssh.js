@@ -17,7 +17,8 @@ const sshConfig = {
       authType: authTypeMap.password,
       id: '',
       envLang: defaultEnvLang,
-      enableSftp: true,
+      enableSftp: false,
+      enableScp: false, // 默认不启用 SCP
       sshTunnels: [],
       connectionHoppings: [],
       serverHostKey: [],

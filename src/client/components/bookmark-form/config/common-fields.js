@@ -241,6 +241,13 @@ export const sshSettings = [
   },
   {
     type: 'switch',
+    name: 'enableScp',
+    label: 'SCP',
+    valuePropName: 'checked',
+    tooltip: e('scpProtocolTip') || 'Use SCP protocol for file management (compatible with Windows SSH)'
+  },
+  {
+    type: 'switch',
     name: 'ignoreKeyboardInteractive',
     label: e('ignoreKeyboardInteractive'),
     valuePropName: 'checked'

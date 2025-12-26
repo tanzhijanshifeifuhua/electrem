@@ -548,7 +548,11 @@ export default class Sftp extends Component {
 
   shouldRenderRemote = () => {
     const { props } = this
-    return props.tab?.host && props.tab?.type !== terminalSerialType
+    const { tab } = props
+    // 如果有主机地址，且不是串口类型，且启用了 SFTP 或 SCP
+    return tab?.host && 
+           tab?.type !== terminalSerialType && 
+           (tab?.enableSftp !== false || tab?.enableScp === true)
   }
 
   initLocalAll = () => {
@@ -708,7 +712,10 @@ export default class Sftp extends Component {
     let sftp = this.sftp
     try {
       if (!this.sftp) {
-        sftp = await Client(this.terminalId, this.type, this.port)
+        // 根据 enableScp 选项决定使用 SCP 还是 SFTP
+        const useScp = tab.enableScp === true
+        const clientType = useScp ? 'scp' : this.type
+        sftp = await Client(this.terminalId, clientType, this.port)
         if (!sftp) {
           return
         }
